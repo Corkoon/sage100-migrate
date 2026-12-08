@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "sage100-migrate"
+version = "0.1.0"
+description = "Move master data out of Sage 100 into German SME import formats"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+keywords = ["sage", "sage100", "erp", "migration", "csv", "lexware", "datev"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: German",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial :: Accounting",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+sage100migrate = "sage100migrate.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["sage100migrate"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

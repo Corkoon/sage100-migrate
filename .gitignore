@@ -1,0 +1,18 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Your own migration data must never be committed.
+# Keep exports, filled configurations and generated import files out of the
+# repository: they contain customer names, addresses and prices.
+/data/
+/out/
+config/*.toml
+!config/example.toml
+*_export.csv
+!examples/*_export.csv
